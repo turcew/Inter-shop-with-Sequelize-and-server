@@ -1,0 +1,36 @@
+### Get all
+GET http://localhost:5000/api/models HTTP/1.1
+
+###
+
+### Get by id
+GET http://localhost:5000/api/models/1 HTTP/1.1
+
+###
+
+### Create
+POST http://localhost:5000/api/models HTTP/1.1
+Content-Type: application/json
+
+{
+  "title": "New Model",
+  "brand_id": 1,
+  "description": "Description of new model"
+}
+
+###
+
+### Update
+PUT http://localhost:5000/api/models HTTP/1.1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "title": "iPhone 15 Pro Max",
+  "description": "Updated"
+}
+
+###
+
+### Delete
+DELETE http://localhost:5000/api/models/11 HTTP/1.1

@@ -1,0 +1,11 @@
+[
+  "20250101000001-create-brands.js",
+  "20250101000002-create-customers.js",
+  "20250101000003-create-item-categories.js",
+  "20250101000004-create-item-types.js",
+  "20250101000005-create-stores.js",
+  "20250101000006-create-models.js",
+  "20250101000007-create-items.js",
+  "20250101000008-create-orders.js",
+  "20250101000009-create-item-order.js"
+]
