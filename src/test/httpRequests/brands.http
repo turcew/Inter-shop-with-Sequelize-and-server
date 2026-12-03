@@ -18,7 +18,7 @@ Content-Type: application/json
 
 ###
 
-### Get brands by titles (Samsung, Dell, Google)
+### Get brands by titles
 GET http://localhost:5000/api/brands/by-titles HTTP/1.1
 Content-Type: application/json
 
