@@ -66,6 +66,11 @@ const ITEM_ORDER_VALIDATION_SCHEMA = yup.object().shape({
   order_id: yup.number().integer().positive().required("Order is required"),
 });
 
+const PAGINATION_SCHEMA = yup.object().shape({
+  limit: yup.number().min(0).max(100).required(),
+  offset: yup.number().min(0).required(),
+});
+
 module.exports = {
   BRAND_VALIDATION_SCHEMA,
   CUSTOMER_VALIDATION_SCHEMA,
@@ -76,4 +81,5 @@ module.exports = {
   ITEM_VALIDATION_SCHEMA,
   ORDER_VALIDATION_SCHEMA,
   ITEM_ORDER_VALIDATION_SCHEMA,
+  PAGINATION_SCHEMA,
 };

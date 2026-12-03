@@ -11,6 +11,10 @@ router
   .post(validateItemCategory, controller.create)
   .put(validateItemCategory, controller.update);
 
+router.get("/after-id", controller.getItemCategoriesAfterId);
+router.get("/by-titles", controller.getItemCategoriesByTitles);
+router.post("/delete-by-titles", controller.deleteItemCategoriesByTitles);
+
 router
   .route("/:itemCategoryId")
   .get(controller.getById)

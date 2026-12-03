@@ -11,9 +11,8 @@ router
   .post(validateOrder, controller.create)
   .put(validateOrder, controller.update);
 
-router
-  .route("/:orderId")
-  .get(controller.getById)
-  .delete(controller.delete);
+router.get("/after-id", controller.getOrdersAfterId);
+
+router.route("/:orderId").get(controller.getById).delete(controller.delete);
 
 module.exports = router;

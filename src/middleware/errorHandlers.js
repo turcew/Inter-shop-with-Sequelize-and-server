@@ -1,4 +1,7 @@
 const { ValidationError } = require("yup");
+const {
+  Sequelize: { BaseError },
+} = require("../db/models");
 
 module.exports.validationErrorHandler = (err, req, res, next) => {
   if (err instanceof ValidationError) {
@@ -9,6 +12,15 @@ module.exports.validationErrorHandler = (err, req, res, next) => {
           details: err.errors,
         },
       ],
+    });
+  }
+  next(err);
+};
+
+module.exports.sequelizeErrorHandler = (err, req, res, next) => {
+  if (err instanceof BaseError) {
+    return res.status(406).send({
+      errors: [{ title: "Sequelize Error", details: err.errors }],
     });
   }
   next(err);

@@ -19,6 +19,10 @@ module.exports = {
         type: Sequelize.TEXT,
         allowNull: false,
       },
+      logo: {
+        type: Sequelize.STRING(255),
+        allowNull: true,
+      },
       createdAt: { type: Sequelize.DATE, allowNull: true },
       updatedAt: { type: Sequelize.DATE, allowNull: true },
     });

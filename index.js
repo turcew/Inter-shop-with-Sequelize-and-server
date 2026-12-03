@@ -5,9 +5,8 @@ require("dotenv").config();
 const db = require("./src/db/models");
 const app = require("./src/app");
 
-const HOST_NAME = "127.0.0.1";
+const HOST_NAME = process.env.HOST;
 const PORT = process.env.PORT;
-console.log(PORT);
 const server = http.createServer(app);
 
 async function start() {
@@ -17,10 +16,10 @@ async function start() {
   } catch (e) {
     console.log("Невозможно выполнить подключение к БД: ", e.message);
   }
-
-  server.listen(PORT, HOST_NAME, () => {
-    console.log(`Server running at http://${HOST_NAME}:${PORT}`);
-  });
 }
 
 start();
+
+server.listen(PORT, HOST_NAME, () => {
+  console.log(`Server running at http://${HOST_NAME}:${PORT}`);
+});

@@ -11,9 +11,10 @@ router
   .post(validateItemType, controller.create)
   .put(validateItemType, controller.update);
 
-router
-  .route("/:itemTypeId")
-  .get(controller.getById)
-  .delete(controller.delete);
+router.get("/after-id", controller.getItemTypesAfterId);
+router.get("/by-titles", controller.getItemTypesByTitles);
+router.post("/delete-by-titles", controller.deleteItemTypesByTitles);
+
+router.route("/:itemTypeId").get(controller.getById).delete(controller.delete);
 
 module.exports = router;

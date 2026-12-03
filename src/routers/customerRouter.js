@@ -1,13 +1,15 @@
 const { Router } = require("express");
+
 const CustomerController = require("../controllers/customerController");
 const { validateCustomer } = require("../middleware/validate.mw");
+const { paginate } = require("../middleware");
 
 const router = new Router();
 const controller = new CustomerController();
 
 router
   .route("/")
-  .get(controller.getCustomers)
+  .get(paginate.paginateCustomers, controller.getCustomers)
   .post(validateCustomer, controller.createCustomer)
   .put(validateCustomer, controller.updateCustomer);
 

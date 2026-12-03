@@ -11,9 +11,10 @@ router
   .post(validateModel, controller.create)
   .put(validateModel, controller.update);
 
-router
-  .route("/:modelId")
-  .get(controller.getById)
-  .delete(controller.delete);
+router.get("/after-id", controller.getModelsAfterId);
+router.get("/by-titles", controller.getModelsByTitles);
+router.post("/delete-by-titles", controller.deleteModelsByTitles);
+
+router.route("/:modelId").get(controller.getById).delete(controller.delete);
 
 module.exports = router;
